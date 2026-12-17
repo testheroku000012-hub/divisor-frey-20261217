@@ -1,8 +1,7 @@
 import os
 from math import gcd, isqrt
 
-# Deterministic Miller-Rabin bases, proven for every n < 2**64.
-BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
+BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)  # deterministic MR, n < 2**64
 
 
 def small_primes(limit=1000):
@@ -44,8 +43,7 @@ def is_prime(n):
     return True
 
 
-def rho(n):
-    """One nontrivial factor of composite n, Pollard-Brent with restarts."""
+def rho(n):  # one nontrivial factor, Pollard-Brent with restarts
     if n % 2 == 0:
         return 2
     c = 1
@@ -90,8 +88,7 @@ def factor(n, out):
     factor(n // d, out)
 
 
-def sigma(x):
-    """Sum of all positive divisors of x, from its prime factorisation."""
+def sigma(x):  # sum of all positive divisors, via prime factorisation
     result, rest = 1, x
     for p in SMALL:
         if p * p > rest:
